@@ -1,0 +1,121 @@
+export const BLOG_CATEGORIES = [
+  'All',
+  'HVAC Technology',
+  'Air Conditioning',
+  'VRF/VRV Systems',
+  'Duct Cleaning',
+  'Robotic Inspection',
+  'Indoor Air Quality',
+  'Kitchen Exhaust Cleaning',
+  'HVAC Maintenance',
+  'Energy Efficiency',
+  'Industrial Cleaning',
+];
+
+export const BLOGS = [
+  {
+    slug: 'why-robotic-duct-cleaning-beats-manual-methods',
+    title: 'Why Robotic CCTV Duct Cleaning Outperforms Manual Cleaning in Commercial Buildings',
+    category: 'Robotic Inspection',
+    date: '2026-10-15',
+    readingTime: '5 min read',
+    author: 'CoolSaga Engineering Team',
+    image: '/assets/duct-cleaning/robotic-cctv-collage.webp',
+    featured: true,
+    excerpt:
+      'Discover how 4WD robotic crawlers with HD cameras and HEPA negative-pressure extraction reach deep inside sealed HVAC ducts without damaging false ceilings.',
+    content: [
+      'Modern commercial buildings, hospitals, and IT parks rely on extensive networks of concealed galvanized iron (GI) air ducts hidden above false ceilings. Over months and years of operation, fine dust, lint, construction residue, and moisture-driven microbial growth accumulate inside these runs.',
+      'Traditional manual cleaning can only reach a short distance from diffuser openings, leaving the deepest trunk lines untouched. Robotic duct cleaning solves this challenge by deploying compact, illuminated 4-wheel-drive crawlers directly inside the ductwork.',
+      'Before any brushing begins, a high-definition pan-tilt-zoom CCTV camera records the internal condition of joints, turning vanes, and dampers. Next, high-CFM HEPA negative-pressure vacuums place the duct section under suction so dislodged dust cannot escape into occupied rooms.',
+      'Pneumatic rotary brushes and air-whip heads agitate stubborn deposits across all four internal walls of rectangular or circular ducts. Finally, a post-cleaning CCTV pass documents the restored bare-metal finish for facility hygiene records.',
+    ],
+  },
+  {
+    slug: 'vrf-vs-split-ac-for-modern-villas-and-offices',
+    title: 'VRF / VRV Systems vs. Multiple Split ACs: What Works Best for Villas & Offices?',
+    category: 'VRF/VRV Systems',
+    date: '2026-09-28',
+    readingTime: '6 min read',
+    author: 'CoolSaga HVAC Advisory',
+    image: '/assets/hvac/vrf-rooftop-piping.jpg',
+    featured: false,
+    excerpt:
+      'Comparing energy efficiency, balcony aesthetics, piping flexibility, and lifecycle maintenance between VRF central air conditioning and individual split units.',
+    content: [
+      'When cooling a 4BHK villa, boutique office, or multi-floor commercial building, one of the earliest engineering decisions is choosing between individual inverter split ACs and a centralized VRF (Variable Refrigerant Flow) system.',
+      'While split ACs work well for 1–3 independent rooms, scaling them to 8 or 15 rooms creates multiple outdoor condenser boxes cluttering balconies and facades, along with higher cumulative electrical demand.',
+      'A VRF/VRV system connects multiple indoor units—whether concealed ducted, 4-way cassette, or sleek wall-mounted—to a single modular outdoor unit placed out of sight on the roof or service terrace.',
+      'Because VRF compressors and electronic expansion valves (EEVs) modulate refrigerant flow continuously to match only the rooms currently occupied, part-load energy efficiency is significantly higher across long Indian summers.',
+    ],
+  },
+  {
+    slug: 'commercial-kitchen-exhaust-cleaning-fire-safety',
+    title: 'Commercial Kitchen Exhaust Cleaning: Reducing Grease Fire Risks in Hotels & Restaurants',
+    category: 'Kitchen Exhaust Cleaning',
+    date: '2026-09-12',
+    readingTime: '4 min read',
+    author: 'CoolSaga Hygiene Specialists',
+    image: '/assets/services/kitchen-hood-clean.webp',
+    featured: false,
+    excerpt:
+      'Why routine baffle-filter washing is not enough—and how deep hood, plenum, and exhaust duct degreasing aligned with NFPA 96 practices protects commercial kitchens.',
+    content: [
+      'Every day of commercial cooking vaporizes cooking oil and grease into the exhaust airstream. While stainless steel baffle filters catch a portion of this grease, fine aerosolized vapours pass straight into the hood plenum, vertical exhaust risers, and rooftop extractor fans.',
+      'Over time, this condensed grease solidifies into a highly flammable carbonized layer. A single flare-up on the cooking range can ignite deposits hidden inside the exhaust duct.',
+      'Routine surface wiping by kitchen staff keeps visible canopies tidy, but professional kitchen exhaust cleaning—guided by NFPA 96 maintenance practices—cleans the entire path from hood interior and plenum to access-panelled ductwork and exhaust fan blades.',
+      'Scheduling deep degreasing during overnight non-operational hours keeps your restaurant or hotel kitchen compliant, smoke-free, and safe without interrupting service.',
+    ],
+  },
+  {
+    slug: 'indoor-air-quality-testing-and-ahu-hygiene',
+    title: 'How AHU Coil Cleaning & IAQ Testing Improve Workplace Wellness & Cooling Efficiency',
+    category: 'Indoor Air Quality',
+    date: '2026-08-22',
+    readingTime: '5 min read',
+    author: 'CoolSaga Engineering Team',
+    image: '/assets/services/iaq-co2-meter.webp',
+    featured: false,
+    excerpt:
+      'Connecting the dots between CO2 buildup, dirty AHU cooling coils, drain-pan biofilm, and occupant comfort in sealed air-conditioned buildings.',
+    content: [
+      'Occupant complaints of stuffiness, fatigue, or musty odours in air-conditioned offices and clinics rarely stem from temperature alone—they are classic indicators of compromised Indoor Air Quality (IAQ).',
+      'Inside the Air Handling Unit (AHU), humid cooling coils and condensate drain pans can accumulate dust mats and biofilm if neglected. This restricts airflow, forces chilled-water or DX systems to run longer, and spreads odours across the entire floor.',
+      'Combining calibrated IAQ testing (measuring CO2, PM2.5, PM10, temperature, and relative humidity) with thorough AHU coil washing and chamber sanitization addresses both fresh-air dilution and mechanical hygiene.',
+    ],
+  },
+  {
+    slug: 'chilled-water-system-flushing-guide',
+    title: 'Sludge & Scale in Chilled Water Loops: Signs Your HVAC Plant Needs System Flushing',
+    category: 'Industrial Cleaning',
+    date: '2026-08-05',
+    readingTime: '4 min read',
+    author: 'CoolSaga Technical Desk',
+    image: '/assets/services/chiller-condenser-tubes.webp',
+    featured: false,
+    excerpt:
+      'Learn how iron-oxide sludge and scale degrade chiller approach temperatures and how controlled chilled-water flushing restores heat transfer.',
+    content: [
+      'In central chilled-water HVAC plants serving hospitals, hotels, and industrial campuses, water is the lifeblood of heat transfer. Over time, corrosion byproducts, biological fouling, and mineral scale form dark sludge inside headers, strainers, and AHU/FCU coils.',
+      'Warning signs include sluggish room cooling despite chillers running at full load, frequent Y-strainer clogging, and rising chiller condenser or evaporator approach temperatures.',
+      'Systematic chilled-water flushing, condenser tube brushing, and side-stream sludge separation restore clean heat-exchange surfaces and protect expensive control valves and pumps.',
+    ],
+  },
+  {
+    slug: 'preventive-hvac-amc-checklist-gujarat-summers',
+    title: 'Pre-Summer HVAC Preventive Maintenance Checklist for Gujarat Homes & Businesses',
+    category: 'HVAC Maintenance',
+    date: '2026-07-19',
+    readingTime: '5 min read',
+    author: 'CoolSaga Service Team',
+    image: '/assets/hvac/outdoor-testing-gauges.jpg',
+    featured: false,
+    excerpt:
+      'Essential electrical, refrigerant, coil, and drain-line checks to keep split, cassette, ductable, and VRF systems running smoothly in 45°C+ peak heat.',
+    content: [
+      'Across Ahmedabad, Sanand, Moraiya, and Gujarat, peak summer ambient temperatures place extreme thermal stress on outdoor condensers and inverter compressors.',
+      'Scheduling preventive maintenance before peak heat arrives prevents mid-season breakdowns. Key checks include pressure-washing outdoor condenser fins, cleaning indoor evaporator coils, flushing condensate drain lines, tightening electrical terminals, and verifying refrigerant superheat/subcooling.',
+      'An Annual Maintenance Contract (AMC) ensures your residential or commercial HVAC fleet receives disciplined quarterly care and priority breakdown response.',
+    ],
+  },
+];
