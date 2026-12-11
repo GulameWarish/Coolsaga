@@ -6,7 +6,7 @@ import {
   Menu,
   X,
   MessageCircle,
-  ArrowRight,
+  Send,
 } from 'lucide-react';
 import { COMPANY, buildWhatsAppUrl } from '../../config/company';
 import { NAV_ITEMS } from '../../config/navigation';
@@ -45,12 +45,11 @@ export default function Header() {
   return (
     <header
       ref={navRef}
-      className={`sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md transition-shadow border-b border-slate-200 ${
+      className={`sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md transition-shadow border-b border-slate-200/80 ${
         scrolled ? 'shadow-sm' : ''
       }`}
     >
       <div className="cs-container flex items-center justify-between h-20 gap-4">
-        {/* Official Logo directly on clean white header */}
         <BrandLogo imgClassName="h-13 md:h-14 w-auto" />
 
         {/* Desktop Navigation */}
@@ -65,10 +64,10 @@ export default function Header() {
                   key={item.label}
                   to={item.to}
                   className={({ isActive }) =>
-                    `px-3 py-2 rounded-lg text-[13px] font-medium transition-colors whitespace-nowrap ${
+                    `px-3.5 py-2 rounded-lg text-[13px] font-medium transition-colors whitespace-nowrap ${
                       isActive
-                        ? 'text-[#0F4C81] bg-[#F6F8FA] font-semibold'
-                        : 'text-[#111827] hover:text-[#0F4C81] hover:bg-[#F6F8FA]'
+                        ? 'text-[#087EB8] bg-[#EBF5FC] font-semibold'
+                        : 'text-[#0F2942] hover:text-[#087EB8] hover:bg-[#F7FAFD]'
                     }`
                   }
                 >
@@ -90,8 +89,8 @@ export default function Header() {
                     className={({ isActive }) =>
                       `pl-3 pr-1 py-2 rounded-l-lg text-[13px] font-medium transition-colors whitespace-nowrap ${
                         isActive
-                          ? 'text-[#0F4C81] font-semibold'
-                          : 'text-[#111827] hover:text-[#0F4C81]'
+                          ? 'text-[#087EB8] font-semibold'
+                          : 'text-[#0F2942] hover:text-[#087EB8]'
                       }`
                     }
                   >
@@ -102,11 +101,11 @@ export default function Header() {
                     onClick={() => setOpenDropdown(isOpen ? null : item.label)}
                     aria-expanded={isOpen}
                     aria-label={`Toggle ${item.label} menu`}
-                    className="pr-2 pl-0.5 py-2 text-slate-400 hover:text-[#0F4C81] transition cursor-pointer"
+                    className="pr-2 pl-0.5 py-2 text-slate-400 hover:text-[#087EB8] transition cursor-pointer"
                   >
                     <ChevronDown
                       className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180 text-[#0F4C81]' : ''
+                        isOpen ? 'rotate-180 text-[#087EB8]' : ''
                       }`}
                     />
                   </button>
@@ -122,13 +121,12 @@ export default function Header() {
                           className={({ isActive }) =>
                             `flex items-center justify-between px-3 py-2.5 rounded-xl text-xs transition-colors ${
                               isActive
-                                ? 'bg-[#0F4C81]/10 text-[#0F4C81] font-semibold'
-                                : 'text-[#111827] hover:bg-[#F6F8FA] hover:text-[#0F4C81]'
+                                ? 'bg-[#EBF5FC] text-[#087EB8] font-semibold'
+                                : 'text-[#0F2942] hover:bg-[#F7FAFD] hover:text-[#087EB8]'
                             }`
                           }
                         >
                           <span className="truncate">{child.label}</span>
-                          <ArrowRight className="w-3.5 h-3.5 opacity-40 shrink-0 ml-1" />
                         </NavLink>
                       ))}
                     </div>
@@ -142,27 +140,20 @@ export default function Header() {
         {/* Desktop Action Buttons */}
         <div className="hidden lg:flex items-center gap-2.5 shrink-0">
           <a
-            href={`tel:${COMPANY.phones.primaryRaw}`}
-            className="hidden 2xl:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 text-xs font-semibold text-[#111827] hover:border-[#0F4C81] transition"
-          >
-            <Phone className="w-3.5 h-3.5 text-[#0F4C81]" />
-            <span>{COMPANY.phones.primary}</span>
-          </a>
-          <a
             href={buildWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-800 text-xs font-semibold hover:bg-emerald-600 hover:text-white transition"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-800 text-xs font-semibold hover:bg-emerald-600 hover:text-white transition"
           >
             <MessageCircle className="w-4 h-4" />
             <span>WhatsApp</span>
           </a>
           <Link
             to="/request-a-quote"
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0F4C81] text-white text-xs font-bold hover:bg-[#0D9488] transition whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#087EB8] text-white text-xs font-bold hover:bg-[#0B4F8A] transition shadow-sm whitespace-nowrap"
           >
-            <span>Request Quote</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <Send className="w-3.5 h-3.5" />
+            <span>Request a Quote</span>
           </Link>
         </div>
 
@@ -170,7 +161,7 @@ export default function Header() {
         <div className="flex xl:hidden items-center gap-2">
           <a
             href={`tel:${COMPANY.phones.primaryRaw}`}
-            className="sm:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#F6F8FA] border border-slate-200 text-[#0F4C81]"
+            className="sm:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#EBF5FC] text-[#087EB8]"
             aria-label="Call CoolSaga"
           >
             <Phone className="w-5 h-5" />
@@ -180,7 +171,7 @@ export default function Header() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="inline-flex items-center justify-center w-10 h-10 rounded-xl border border-slate-200 bg-white text-[#111827] hover:bg-[#F6F8FA] transition"
+            className="inline-flex items-center justify-center w-10 h-10 rounded-xl border border-slate-200 bg-white text-[#0F2942] hover:bg-[#F7FAFD] transition"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -203,8 +194,8 @@ export default function Header() {
                     className={({ isActive }) =>
                       `block px-3.5 py-2.5 rounded-xl text-sm font-medium ${
                         isActive
-                          ? 'bg-[#0F4C81]/10 text-[#0F4C81] font-semibold'
-                          : 'text-[#111827] hover:bg-[#F6F8FA]'
+                          ? 'bg-[#EBF5FC] text-[#087EB8] font-semibold'
+                          : 'text-[#0F2942] hover:bg-[#F7FAFD]'
                       }`
                     }
                   >
@@ -214,9 +205,9 @@ export default function Header() {
               }
 
               return (
-                <div key={item.label} className="rounded-xl border border-slate-200 bg-[#F6F8FA]/50">
+                <div key={item.label} className="rounded-xl border border-slate-200 bg-[#F7FAFD]">
                   <div className="flex items-center justify-between px-3.5 py-2.5">
-                    <Link to={item.to} className="text-sm font-medium text-[#111827] flex-1">
+                    <Link to={item.to} className="text-sm font-medium text-[#0F2942] flex-1">
                       {item.label}
                     </Link>
                     <button
@@ -227,7 +218,7 @@ export default function Header() {
                     >
                       <ChevronDown
                         className={`w-4 h-4 transition-transform ${
-                          expanded ? 'rotate-180 text-[#0F4C81]' : ''
+                          expanded ? 'rotate-180 text-[#087EB8]' : ''
                         }`}
                       />
                     </button>
@@ -238,7 +229,7 @@ export default function Header() {
                         <Link
                           key={child.to}
                           to={child.to}
-                          className="block py-2 px-2.5 rounded-lg text-xs text-[#111827] hover:bg-[#F6F8FA] hover:text-[#0F4C81]"
+                          className="block py-2 px-2.5 rounded-lg text-xs text-[#0F2942] hover:bg-[#F7FAFD] hover:text-[#087EB8]"
                         >
                           {child.label}
                         </Link>
@@ -252,10 +243,10 @@ export default function Header() {
             <div className="pt-4 mt-3 border-t border-slate-200 space-y-2.5">
               <Link
                 to="/request-a-quote"
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#0F4C81] text-white font-bold text-sm"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#087EB8] text-white font-bold text-sm"
               >
+                <Send className="w-4 h-4" />
                 <span>Request a Free Quote</span>
-                <ArrowRight className="w-4 h-4" />
               </Link>
               <a
                 href={buildWhatsAppUrl()}
