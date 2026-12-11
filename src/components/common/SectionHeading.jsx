@@ -10,10 +10,10 @@ export default function SectionHeading({
     <div className={`max-w-3xl ${alignClass} mb-10 md:mb-14`}>
       {eyebrow && (
         <span
-          className={`inline-block text-xs font-semibold uppercase tracking-[0.16em] px-3 py-1 rounded-full mb-3 ${
+          className={`inline-block text-xs font-bold uppercase tracking-[0.16em] px-3 py-1 rounded-full mb-3 ${
             light
-              ? 'bg-white/15 text-[#DDF4FC]'
-              : 'bg-[#DDF4FC] text-[#123B73]'
+              ? 'bg-white/15 text-white'
+              : 'bg-[#0F4C81]/10 text-[#0F4C81]'
           }`}
         >
           {eyebrow}
@@ -21,7 +21,7 @@ export default function SectionHeading({
       )}
       <h2
         className={`text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight ${
-          light ? 'text-white' : 'text-[#152C48]'
+          light ? 'text-white' : 'text-[#111827]'
         }`}
       >
         {title}
@@ -29,7 +29,7 @@ export default function SectionHeading({
       {description && (
         <p
           className={`mt-3 text-base sm:text-lg leading-relaxed ${
-            light ? 'text-slate-200' : 'text-[#64748B]'
+            light ? 'text-slate-300' : 'text-[#4B5563]'
           }`}
         >
           {description}

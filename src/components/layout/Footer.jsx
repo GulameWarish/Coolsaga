@@ -7,7 +7,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#071324] text-white border-t border-white/10">
+    <footer className="bg-[#111827] text-white border-t border-slate-800">
       <div className="cs-container py-14 lg:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
           {/* Brand Column */}
@@ -15,8 +15,8 @@ export default function Footer() {
             <div className="inline-block bg-white rounded-xl p-3 shadow-sm">
               <BrandLogo imgClassName="h-14 w-auto" />
             </div>
-            <p className="text-sm font-semibold text-[#38BDF8]">{COMPANY.tagline}</p>
-            <p className="text-sm text-slate-400 leading-relaxed">
+            <p className="text-sm font-semibold text-white">{COMPANY.tagline}</p>
+            <p className="text-sm text-slate-300 leading-relaxed">
               CoolSaga delivers complete air conditioning equipment supply, VRF/VRV HVAC engineering,
               preventive maintenance, and robotic duct cleaning services for residential, commercial,
               and industrial facilities across Gujarat and India.
@@ -36,7 +36,7 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div className="lg:col-span-2">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#38BDF8] mb-4">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">
               Quick Links
             </h3>
             <ul className="space-y-2.5 text-sm text-slate-300">
@@ -53,7 +53,7 @@ export default function Footer() {
 
           {/* Products & Solutions */}
           <div className="lg:col-span-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#38BDF8] mb-4">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">
               Products &amp; Services
             </h3>
             <ul className="space-y-2.5 text-sm text-slate-300">
@@ -70,18 +70,18 @@ export default function Footer() {
 
           {/* Contact Column */}
           <div className="lg:col-span-3 space-y-4">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#38BDF8] mb-4">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">
               Official Contact
             </h3>
             <div className="flex items-start gap-3 text-sm text-slate-300">
-              <MapPin className="w-4 h-4 text-[#0EA5E9] shrink-0 mt-1" />
+              <MapPin className="w-4 h-4 text-[#0D9488] shrink-0 mt-1" />
               <div>
                 <p className="leading-relaxed">{COMPANY.address.full}</p>
                 <a
                   href={COMPANY.address.mapsQueryUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#38BDF8] hover:underline mt-1"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-white hover:underline mt-1"
                 >
                   <span>View on Google Maps</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -94,21 +94,21 @@ export default function Footer() {
                 href={`tel:${COMPANY.phones.primaryRaw}`}
                 className="flex items-center gap-3 hover:text-white transition"
               >
-                <Phone className="w-4 h-4 text-[#0EA5E9] shrink-0" />
+                <Phone className="w-4 h-4 text-[#0D9488] shrink-0" />
                 <span>{COMPANY.phones.primary}</span>
               </a>
               <a
                 href={`tel:${COMPANY.phones.secondaryRaw}`}
                 className="flex items-center gap-3 hover:text-white transition"
               >
-                <Phone className="w-4 h-4 text-[#0EA5E9] shrink-0" />
+                <Phone className="w-4 h-4 text-[#0D9488] shrink-0" />
                 <span>{COMPANY.phones.secondary}</span>
               </a>
               <a
                 href={`mailto:${COMPANY.email}`}
                 className="flex items-center gap-3 hover:text-white transition"
               >
-                <Mail className="w-4 h-4 text-[#0EA5E9] shrink-0" />
+                <Mail className="w-4 h-4 text-[#0D9488] shrink-0" />
                 <span>{COMPANY.email}</span>
               </a>
             </div>
@@ -117,7 +117,7 @@ export default function Footer() {
       </div>
 
       {/* Bottom Legal Bar */}
-      <div className="border-t border-white/10 bg-[#040c18]">
+      <div className="border-t border-slate-800 bg-[#0B101B]">
         <div className="cs-container py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
           <p>
             &copy; {year} {COMPANY.name}. All rights reserved. |{' '}

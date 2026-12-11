@@ -5,7 +5,7 @@ export const SERVICES = [
     shortDesc: 'Automated 4WD robotic crawlers with rotary brushing and HEPA vacuum extraction for deep internal HVAC duct cleaning.',
     heroImage: '/assets/hero/hero-robotic-duct.png',
     imageAlt: 'Robotic HVAC duct cleaning crawler inside galvanized air duct',
-    beforeAfterImage: '/assets/duct-cleaning/round-duct-before-after.png',
+    beforeAfterImage: '/assets/projects/duct-comparison.jpg',
     problems: [
       'Accumulated dust, lint, and construction debris in inaccessible overhead ducts',
       'Microbial buildup, mould spores, and musty odours circulating through AC vents',
@@ -71,7 +71,7 @@ export const SERVICES = [
     shortDesc: 'High-definition pan-tilt-zoom robotic camera inspection inside HVAC ducts to diagnose contamination, leaks, and blockages.',
     heroImage: '/assets/duct-cleaning/robotic-cctv-collage.webp',
     imageAlt: 'CCTV robotic duct inspection camera view showing internal duct condition',
-    beforeAfterImage: '/assets/projects/hospitality-overview.png',
+    beforeAfterImage: '/assets/projects/medical-comparison.jpg',
     problems: [
       'Unknown internal duct cleanliness in sealed false-ceiling networks',
       'Suspected damper jams, torn insulation liners, or pest/moisture intrusion',
@@ -188,7 +188,7 @@ export const SERVICES = [
     shortDesc: 'Complete Air Handling Unit coil washing, blower cleaning, drain-pan treatment, filter maintenance, and chamber disinfection.',
     heroImage: '/assets/services/ahu-hall-clean.webp',
     imageAlt: 'Clean commercial Air Handling Unit (AHU) chamber and coil maintenance',
-    beforeAfterImage: '/assets/projects/pharma-overview.png',
+    beforeAfterImage: '/assets/services/ahu-hall-clean.webp',
     problems: [
       'Clogged cooling coils restricting airflow and causing high static pressure',
       'Biofilm and algae growth in condensate drain pans causing foul odours',
