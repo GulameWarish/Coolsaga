@@ -1,13 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #123B73;
-  --color-corporate: #087EB8;
-  --color-sky: #28A9D6;
-  --color-light-cyan: #DDF4FC;
-  --color-surface: #F5F9FC;
-  --color-ink: #152C48;
-  --color-muted: #64748B;
+  --color-midnight: #071324;
+  --color-navy: #0B1D35;
+  --color-cobalt: #0EA5E9;
+  --color-cyan-glow: #06B6D4;
+  --color-ice: #E0F2FE;
+  --color-surface: #F8FAFC;
+  --color-ink: #0F172A;
+  --color-muted: #475569;
 
   --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-display: "Manrope", "Inter", system-ui, -apple-system, sans-serif;
@@ -21,7 +22,7 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
   }
 }
 

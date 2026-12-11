@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -14,6 +15,7 @@ import {
   Clock,
   MessageCircle,
   SlidersHorizontal,
+  Mail,
 } from 'lucide-react';
 import { COMPANY, buildWhatsAppUrl } from '../../config/company';
 import SEO from '../../components/common/SEO';
@@ -25,12 +27,37 @@ import { INDUSTRIES } from '../../data/industries';
 import { PROJECTS } from '../../data/projects';
 import { BLOGS } from '../../data/blogs';
 
-const QUICK_JUMP_PILLS = [
-  { label: 'Residential AC', to: '/hvac-solutions/residential-ac' },
-  { label: 'VRF / VRV Systems', to: '/hvac-solutions/vrf-vrv' },
-  { label: 'Robotic Duct Cleaning', to: '/services/robotic-duct-cleaning' },
-  { label: 'Kitchen Exhaust', to: '/services/kitchen-exhaust-cleaning' },
-  { label: 'AHU & IAQ Testing', to: '/services/ahu-cleaning' },
+const HERO_MODES = [
+  {
+    id: 'hvac',
+    tab: '01. HVAC & VRF',
+    badge: 'Precision Cooling Engineering',
+    title: 'Whole-Home & Commercial VRF Systems',
+    desc: 'All-DC inverter VRF, cassette, ductable, and chiller supply with nitrogen-purged installation.',
+    image: '/assets/hero/hero-vrf-villa.jpg',
+    to: '/hvac-solutions/vrf-vrv',
+    cta: 'Explore VRF Solutions',
+  },
+  {
+    id: 'robotic',
+    tab: '02. Robotic Ducts',
+    badge: '4WD CCTV & HEPA Containment',
+    title: 'Robotic HVAC Duct Cleaning',
+    desc: 'Deep internal duct brushing and HD CCTV inspection without breaking false ceilings.',
+    image: '/assets/hero/hero-robotic-duct.png',
+    to: '/services/robotic-duct-cleaning',
+    cta: 'Book Robotic Inspection',
+  },
+  {
+    id: 'kitchen',
+    tab: '03. Kitchen & AHU',
+    badge: 'Industrial & Commercial Hygiene',
+    title: 'Kitchen Exhaust & AHU Sanitization',
+    desc: 'NFPA 96-guided hood degreasing, AHU coil disinfection, chilled-water flushing & IAQ testing.',
+    image: '/assets/services/kitchen-hood-clean.webp',
+    to: '/services/kitchen-exhaust-cleaning',
+    cta: 'View Hygiene Services',
+  },
 ];
 
 const DIVISIONS = [
@@ -41,7 +68,7 @@ const DIVISIONS = [
     icon: Home,
     to: '/hvac-solutions/residential-ac',
     image: '/assets/hero/hero-vrf-villa.jpg',
-    accent: 'border-t-[#28A9D6]',
+    accent: 'border-t-[#0EA5E9]',
   },
   {
     num: '02',
@@ -50,7 +77,7 @@ const DIVISIONS = [
     icon: Building2,
     to: '/hvac-solutions/commercial-ac',
     image: '/assets/hvac/supermarket-ductable.jpg',
-    accent: 'border-t-[#087EB8]',
+    accent: 'border-t-[#06B6D4]',
   },
   {
     num: '03',
@@ -59,7 +86,7 @@ const DIVISIONS = [
     icon: Sparkles,
     to: '/services/robotic-duct-cleaning',
     image: '/assets/hero/hero-robotic-duct.png',
-    accent: 'border-t-[#123B73]',
+    accent: 'border-t-[#0B1D35]',
   },
   {
     num: '04',
@@ -134,6 +161,7 @@ const SUPPORTED_BRANDS = [
 ];
 
 export default function HomePage() {
+  const [heroMode, setHeroMode] = useState(HERO_MODES[0]);
   const featuredBlog = BLOGS.find((b) => b.featured) || BLOGS[0];
   const recentBlogs = BLOGS.filter((b) => b.slug !== featuredBlog.slug).slice(0, 3);
 
@@ -145,129 +173,153 @@ export default function HomePage() {
         path="/"
       />
 
-      {/* SECTION 1: ARCHITECTURAL LIGHT-ICE BENTO HERO */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-[#F5F9FC] to-[#DDF4FC] border-b border-slate-200/80">
+      {/* SECTION 1: FLAGSHIP MIDNIGHT-COBALT ENGINEERING HERO */}
+      <section className="relative overflow-hidden bg-[#071324] text-white">
+        {/* Ambient Radial Glows */}
+        <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#0EA5E9]/20 blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 right-0 w-[30rem] h-[30rem] rounded-full bg-[#06B6D4]/15 blur-3xl pointer-events-none" />
         <div
-          className="absolute inset-0 opacity-[0.04] pointer-events-none"
+          className="absolute inset-0 opacity-[0.06] pointer-events-none"
           style={{
             backgroundImage:
-              'linear-gradient(to right, #123B73 1px, transparent 1px), linear-gradient(to bottom, #123B73 1px, transparent 1px)',
-            backgroundSize: '40px 40px',
+              'radial-gradient(#38BDF8 1px, transparent 1px)',
+            backgroundSize: '28px 28px',
           }}
         />
-        <div className="cs-container relative py-12 md:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+        <div className="cs-container relative py-14 md:py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          {/* Left Column */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45 }}
-            className="lg:col-span-6 space-y-5"
+            className="lg:col-span-6 space-y-6"
           >
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#28A9D6]/40 shadow-xs text-xs font-bold text-[#123B73]">
-              <span className="w-2 h-2 rounded-full bg-[#087EB8] animate-pulse" />
-              <span>Ahmedabad &bull; Sanand &bull; Moraiya &bull; Gujarat</span>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/8 border border-white/15 text-xs font-semibold tracking-wider uppercase text-[#38BDF8]">
+              <span className="w-2 h-2 rounded-full bg-[#06B6D4] animate-pulse" />
+              <span>Moraiya, Ahmedabad &bull; Gujarat &bull; Pan-India</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-[3.35rem] font-extrabold leading-[1.1] text-[#123B73] tracking-tight">
-              Cool Air. <span className="text-[#087EB8]">Clean Ducts.</span> Total Peace of Mind.
+            <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold leading-[1.08] tracking-tight">
+              Cool Air.{' '}
+              <span className="bg-gradient-to-r from-[#38BDF8] to-[#22D3EE] bg-clip-text text-transparent">
+                Clean Ducts.
+              </span>
+              <br />
+              Total Peace of Mind.
             </h1>
 
-            <p className="text-base sm:text-lg font-semibold text-[#152C48]">
-              Complete HVAC Solutions and Professional Air Duct Cleaning Services.
+            <p className="text-lg font-semibold text-slate-200">
+              Complete HVAC Solutions &amp; Professional Air Duct Cleaning Services.
             </p>
 
-            <p className="text-sm sm:text-base text-[#64748B] leading-relaxed">
-              From advanced air conditioning systems to professional HVAC maintenance and robotic
-              duct cleaning, CoolSaga delivers complete cooling and indoor air quality solutions for
-              residential, commercial and industrial spaces.
+            <p className="text-sm sm:text-base text-slate-400 leading-relaxed max-w-xl">
+              From high-efficiency VRF air conditioning supply and installation to 4WD robotic CCTV
+              duct cleaning, kitchen exhaust degreasing, and Indoor Air Quality testing.
             </p>
 
-            {/* Quick Service Finder Pills */}
-            <div className="pt-1">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#64748B] mb-2">
-                Quick Service Navigation:
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {QUICK_JUMP_PILLS.map((pill) => (
-                  <Link
-                    key={pill.to}
-                    to={pill.to}
-                    className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-[#123B73] hover:border-[#087EB8] hover:bg-[#DDF4FC]/50 transition shadow-2xs"
-                  >
-                    {pill.label}
-                  </Link>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            {/* Primary CTAs */}
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
-                to="/services"
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-[#123B73] text-white font-bold text-sm hover:bg-[#087EB8] transition shadow-lg shadow-blue-950/15"
+                to="/request-a-quote"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#0EA5E9] to-[#06B6D4] text-[#071324] font-extrabold text-sm hover:brightness-110 transition shadow-lg shadow-sky-500/25"
               >
-                <span>Explore Our Services</span>
+                <span>Request a Free Quote</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
-                to="/request-a-quote"
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-[#087EB8] text-white font-bold text-sm hover:bg-[#123B73] transition"
+                to="/services"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/8 border border-white/20 text-white font-semibold text-sm hover:bg-white/15 transition"
               >
-                <span>Request a Free Quote</span>
+                <span>Explore Services</span>
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white border border-slate-300 text-[#123B73] font-semibold text-sm hover:bg-slate-50 transition"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl text-slate-300 font-semibold text-sm hover:text-[#38BDF8] transition"
               >
-                <Phone className="w-4 h-4 text-[#087EB8]" />
                 <span>Contact Us</span>
               </Link>
             </div>
+
+            {/* Direct Contact Strip */}
+            <div className="pt-4 border-t border-white/10 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-300">
+              <a
+                href={`tel:${COMPANY.phones.primaryRaw}`}
+                className="inline-flex items-center gap-1.5 hover:text-[#38BDF8] transition"
+              >
+                <Phone className="w-3.5 h-3.5 text-[#0EA5E9]" />
+                <span>{COMPANY.phones.primary}</span>
+              </a>
+              <a
+                href={`tel:${COMPANY.phones.secondaryRaw}`}
+                className="inline-flex items-center gap-1.5 hover:text-[#38BDF8] transition"
+              >
+                <Phone className="w-3.5 h-3.5 text-[#0EA5E9]" />
+                <span>{COMPANY.phones.secondary}</span>
+              </a>
+              <a
+                href={`mailto:${COMPANY.email}`}
+                className="inline-flex items-center gap-1.5 hover:text-[#38BDF8] transition"
+              >
+                <Mail className="w-3.5 h-3.5 text-[#0EA5E9]" />
+                <span>{COMPANY.email}</span>
+              </a>
+            </div>
           </motion.div>
 
-          {/* Right Bento Visual Collage */}
+          {/* Right Column: Interactive Hero Action Showcase Card */}
           <motion.div
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5, delay: 0.08 }}
-            className="lg:col-span-6 grid grid-cols-12 gap-4"
+            className="lg:col-span-6"
           >
-            <div className="col-span-12 sm:col-span-8 rounded-2xl overflow-hidden border border-white shadow-xl bg-white">
-              <img
-                src="/assets/hero/hero-vrf-villa.jpg"
-                alt="Modern residential building with concealed VRF central air conditioning"
-                className="w-full h-64 sm:h-80 object-cover"
-              />
-            </div>
+            <div className="rounded-3xl bg-[#0B1D35] border border-white/15 p-3 sm:p-4 shadow-2xl shadow-black/40">
+              {/* Interactive Mode Switcher */}
+              <div className="grid grid-cols-3 gap-2 mb-3">
+                {HERO_MODES.map((m) => {
+                  const active = heroMode.id === m.id;
+                  return (
+                    <button
+                      key={m.id}
+                      type="button"
+                      onClick={() => setHeroMode(m)}
+                      className={`px-3 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer text-center ${
+                        active
+                          ? 'bg-gradient-to-r from-[#0EA5E9] to-[#06B6D4] text-[#071324] shadow-md'
+                          : 'bg-white/6 text-slate-300 hover:bg-white/12 hover:text-white'
+                      }`}
+                    >
+                      {m.tab}
+                    </button>
+                  );
+                })}
+              </div>
 
-            <div className="col-span-12 sm:col-span-4 flex flex-col gap-4">
-              <div className="rounded-2xl overflow-hidden border border-white shadow-lg bg-white flex-1">
+              {/* Active Visual */}
+              <div className="relative rounded-2xl overflow-hidden bg-[#071324] h-64 sm:h-80">
                 <img
-                  src="/assets/hero/hero-robotic-duct.png"
-                  alt="4WD Robotic HVAC duct cleaning crawler"
-                  className="w-full h-36 sm:h-full object-cover"
+                  src={heroMode.image}
+                  alt={heroMode.title}
+                  className="w-full h-full object-cover transition-all duration-500"
                 />
-              </div>
-              <div className="rounded-2xl bg-[#123B73] text-white p-4 shadow-lg">
-                <p className="text-xs font-bold uppercase tracking-wider text-[#28A9D6]">
-                  Dual Expertise
-                </p>
-                <p className="text-sm font-bold mt-1 leading-snug">
-                  HVAC Supply + Robotic Duct Hygiene
-                </p>
-              </div>
-            </div>
-
-            <div className="col-span-12 rounded-2xl bg-white/95 backdrop-blur-xs border border-slate-200/90 p-4 shadow-md flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-2.5 text-xs font-semibold text-[#152C48]">
-                <CheckCircle2 className="w-4 h-4 text-[#087EB8]" />
-                <span>VRF / Chiller / Split Supply</span>
-              </div>
-              <div className="flex items-center gap-2.5 text-xs font-semibold text-[#152C48]">
-                <CheckCircle2 className="w-4 h-4 text-[#087EB8]" />
-                <span>CCTV Duct Inspection</span>
-              </div>
-              <div className="flex items-center gap-2.5 text-xs font-semibold text-[#152C48]">
-                <CheckCircle2 className="w-4 h-4 text-[#087EB8]" />
-                <span>Kitchen Exhaust &amp; IAQ</span>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#071324] via-[#071324]/30 to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                  <div>
+                    <span className="inline-block px-2.5 py-0.5 rounded-md bg-[#0EA5E9]/25 border border-[#38BDF8]/40 text-[#38BDF8] text-[11px] font-bold mb-1.5">
+                      {heroMode.badge}
+                    </span>
+                    <h2 className="text-lg sm:text-xl font-bold text-white">{heroMode.title}</h2>
+                    <p className="text-xs text-slate-300 mt-1 max-w-md">{heroMode.desc}</p>
+                  </div>
+                  <Link
+                    to={heroMode.to}
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white text-[#071324] text-xs font-extrabold hover:bg-[#E0F2FE] transition shrink-0"
+                  >
+                    <span>{heroMode.cta}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
               </div>
             </div>
           </motion.div>
@@ -278,18 +330,18 @@ export default function HomePage() {
       <section className="py-16 lg:py-20 bg-white">
         <div className="cs-container grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-5 space-y-4">
-            <span className="inline-block text-xs font-bold uppercase tracking-[0.16em] px-3 py-1 rounded-full bg-[#DDF4FC] text-[#123B73]">
+            <span className="inline-block text-xs font-bold uppercase tracking-[0.16em] px-3 py-1 rounded-full bg-[#E0F2FE] text-[#071324]">
               About CoolSaga
             </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#152C48] leading-tight">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F172A] leading-tight">
               Your Complete Partner for Cooling and Clean Air.
             </h2>
-            <p className="text-[#64748B] leading-relaxed">
+            <p className="text-[#475569] leading-relaxed">
               Headquartered in Moraiya, Sanand, Ahmedabad, CoolSaga combines multi-brand HVAC
               equipment supply and installation with specialized robotic duct cleaning, kitchen
               exhaust degreasing, and Indoor Air Quality testing.
             </p>
-            <div className="grid grid-cols-2 gap-2.5 pt-2 text-xs font-semibold text-[#152C48]">
+            <div className="grid grid-cols-2 gap-2.5 pt-2 text-xs font-semibold text-[#0F172A]">
               {[
                 'HVAC Products & Trading',
                 'Residential & Commercial AC',
@@ -299,7 +351,7 @@ export default function HomePage() {
                 'Indoor Air Quality Testing',
               ].map((item) => (
                 <div key={item} className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#087EB8] shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-[#0EA5E9] shrink-0" />
                   <span>{item}</span>
                 </div>
               ))}
@@ -307,7 +359,7 @@ export default function HomePage() {
             <div className="pt-3">
               <Link
                 to="/about"
-                className="inline-flex items-center gap-2 text-sm font-bold text-[#087EB8] hover:text-[#123B73] transition"
+                className="inline-flex items-center gap-2 text-sm font-bold text-[#0EA5E9] hover:text-[#071324] transition"
               >
                 <span>Read Our Company Profile</span>
                 <ArrowRight className="w-4 h-4" />
@@ -319,13 +371,13 @@ export default function HomePage() {
             {PROCESS_STEPS.map((st) => (
               <div
                 key={st.step}
-                className="rounded-2xl border border-slate-200 bg-[#F5F9FC] p-5 hover:bg-white hover:border-[#28A9D6] hover:shadow-md transition"
+                className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5 hover:bg-white hover:border-[#0EA5E9] hover:shadow-md transition"
               >
-                <span className="inline-block text-xs font-extrabold text-[#087EB8] bg-[#DDF4FC] px-2.5 py-1 rounded-md mb-3">
+                <span className="inline-block text-xs font-extrabold text-[#071324] bg-[#E0F2FE] px-2.5 py-1 rounded-md mb-3">
                   STEP {st.step}
                 </span>
-                <h3 className="font-bold text-[#123B73] text-base">{st.title}</h3>
-                <p className="mt-1.5 text-xs text-[#64748B] leading-relaxed">{st.desc}</p>
+                <h3 className="font-bold text-[#0F172A] text-base">{st.title}</h3>
+                <p className="mt-1.5 text-xs text-[#475569] leading-relaxed">{st.desc}</p>
               </div>
             ))}
           </div>
@@ -333,7 +385,7 @@ export default function HomePage() {
       </section>
 
       {/* SECTION 3: BUSINESS DIVISIONS BENTO */}
-      <section className="py-16 lg:py-20 bg-[#F5F9FC]">
+      <section className="py-16 lg:py-20 bg-[#F8FAFC]">
         <div className="cs-container">
           <SectionHeading
             eyebrow="Business Divisions"
@@ -356,19 +408,19 @@ export default function HomePage() {
                       loading="lazy"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <span className="absolute top-3 right-3 px-2 py-0.5 rounded-md bg-[#123B73]/85 text-white text-[11px] font-bold">
+                    <span className="absolute top-3 right-3 px-2 py-0.5 rounded-md bg-[#071324]/85 text-white text-[11px] font-bold">
                       {div.num}
                     </span>
                   </div>
                   <div className="p-5 flex-1 flex flex-col">
-                    <div className="w-9 h-9 rounded-lg bg-[#DDF4FC] text-[#123B73] flex items-center justify-center mb-3">
+                    <div className="w-9 h-9 rounded-lg bg-[#E0F2FE] text-[#071324] flex items-center justify-center mb-3">
                       <Icon className="w-4 h-4" />
                     </div>
-                    <h3 className="text-base font-bold text-[#152C48] group-hover:text-[#087EB8] transition">
+                    <h3 className="text-base font-bold text-[#0F172A] group-hover:text-[#0EA5E9] transition">
                       {div.title}
                     </h3>
-                    <p className="mt-2 text-xs text-[#64748B] leading-relaxed flex-1">{div.desc}</p>
-                    <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#087EB8]">
+                    <p className="mt-2 text-xs text-[#475569] leading-relaxed flex-1">{div.desc}</p>
+                    <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#0EA5E9]">
                       Explore Division <ArrowRight className="w-3.5 h-3.5" />
                     </span>
                   </div>
@@ -390,9 +442,8 @@ export default function HomePage() {
 
           <ServiceExplorerTabs />
 
-          {/* Compact 12-Service Quick Index */}
           <div className="mt-14 pt-10 border-t border-slate-200">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#64748B] text-center mb-5">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#475569] text-center mb-5">
               All 12 Core Services — Direct Access
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
@@ -400,10 +451,10 @@ export default function HomePage() {
                 <Link
                   key={srv.title}
                   to={srv.to}
-                  className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#F5F9FC] text-xs font-semibold text-[#152C48] hover:bg-white hover:border-[#087EB8] hover:text-[#087EB8] transition"
+                  className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#F8FAFC] text-xs font-semibold text-[#0F172A] hover:bg-white hover:border-[#0EA5E9] hover:text-[#0EA5E9] transition"
                 >
                   <span className="inline-flex items-center gap-2 truncate">
-                    <Wrench className="w-3.5 h-3.5 text-[#087EB8] shrink-0" />
+                    <Wrench className="w-3.5 h-3.5 text-[#0EA5E9] shrink-0" />
                     <span className="truncate">{srv.title}</span>
                   </span>
                   <ArrowRight className="w-3.5 h-3.5 opacity-50 shrink-0" />
@@ -415,17 +466,17 @@ export default function HomePage() {
       </section>
 
       {/* SECTION 5: INTERACTIVE BEFORE / AFTER COMPARISON */}
-      <section className="py-16 lg:py-20 bg-[#DDF4FC]/45 border-y border-[#28A9D6]/20">
+      <section className="py-16 lg:py-20 bg-[#E0F2FE]/45 border-y border-[#0EA5E9]/20">
         <div className="cs-container grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-5 space-y-4">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] px-3 py-1 rounded-full bg-white text-[#123B73]">
-              <SlidersHorizontal className="w-3.5 h-3.5 text-[#087EB8]" />
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] px-3 py-1 rounded-full bg-white text-[#071324]">
+              <SlidersHorizontal className="w-3.5 h-3.5 text-[#0EA5E9]" />
               Interactive Proof
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#123B73]">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#071324]">
               See the Difference Robotic Duct Cleaning Makes
             </h2>
-            <p className="text-sm sm:text-base text-[#64748B] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
               Drag the slider to compare heavily dust-laden HVAC supply ductwork against a
               HEPA-vacuumed, robotically brushed bare-metal finish. Every cleaning project is
               documented with pre- and post-service CCTV visuals.
@@ -433,14 +484,14 @@ export default function HomePage() {
             <div className="flex flex-wrap gap-3 pt-2">
               <Link
                 to="/services/robotic-duct-cleaning"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#123B73] text-white text-sm font-semibold hover:bg-[#087EB8] transition"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#071324] text-white text-sm font-semibold hover:bg-[#0EA5E9] hover:text-[#071324] transition"
               >
                 <span>Explore Robotic Cleaning</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 to="/projects"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-slate-300 text-[#123B73] text-sm font-semibold hover:bg-slate-50 transition"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-slate-300 text-[#071324] text-sm font-semibold hover:bg-slate-50 transition"
               >
                 <span>View Case Showcases</span>
               </Link>
@@ -459,7 +510,7 @@ export default function HomePage() {
       </section>
 
       {/* SECTION 6: FEATURED PRODUCTS */}
-      <section className="py-16 lg:py-20 bg-[#F5F9FC]">
+      <section className="py-16 lg:py-20 bg-[#F8FAFC]">
         <div className="cs-container">
           <SectionHeading
             eyebrow="Equipment Catalogue"
@@ -471,7 +522,7 @@ export default function HomePage() {
               <Link
                 key={cat.slug}
                 to={`/product-category/${cat.slug}`}
-                className="group bg-white rounded-2xl border border-slate-200 p-4 shadow-xs hover:shadow-lg hover:border-[#28A9D6] transition-all flex items-center gap-4"
+                className="group bg-white rounded-2xl border border-slate-200 p-4 shadow-xs hover:shadow-lg hover:border-[#0EA5E9] transition-all flex items-center gap-4"
               >
                 <img
                   src={cat.image}
@@ -480,11 +531,11 @@ export default function HomePage() {
                   className="w-24 h-24 rounded-xl object-cover shrink-0 bg-slate-100 group-hover:scale-105 transition-transform"
                 />
                 <div className="min-w-0">
-                  <h3 className="font-bold text-[#152C48] group-hover:text-[#087EB8] transition truncate">
+                  <h3 className="font-bold text-[#0F172A] group-hover:text-[#0EA5E9] transition truncate">
                     {cat.shortName}
                   </h3>
-                  <p className="text-xs text-[#64748B] mt-1 line-clamp-2">{cat.name}</p>
-                  <span className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-[#087EB8]">
+                  <p className="text-xs text-[#475569] mt-1 line-clamp-2">{cat.name}</p>
+                  <span className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-[#0EA5E9]">
                     View Products <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </div>
@@ -494,7 +545,7 @@ export default function HomePage() {
           <div className="text-center mt-8">
             <Link
               to="/products"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#123B73] text-white text-sm font-semibold hover:bg-[#087EB8] transition"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#071324] text-white text-sm font-semibold hover:bg-[#0EA5E9] hover:text-[#071324] transition"
             >
               <span>Browse All 12 Product Categories</span>
               <ArrowRight className="w-4 h-4" />
@@ -504,7 +555,7 @@ export default function HomePage() {
       </section>
 
       {/* SECTION 7: WHY CHOOSE COOLSAGA */}
-      <section className="py-16 lg:py-20 bg-[#123B73] text-white">
+      <section className="py-16 lg:py-20 bg-[#071324] text-white">
         <div className="cs-container">
           <SectionHeading
             light
@@ -516,13 +567,13 @@ export default function HomePage() {
             {WHY_COOLSAGA.map((item) => (
               <div
                 key={item.title}
-                className="rounded-2xl bg-white/8 border border-white/12 p-5 hover:bg-white/12 transition"
+                className="rounded-2xl bg-white/6 border border-white/10 p-5 hover:bg-white/10 hover:border-[#38BDF8]/40 transition"
               >
                 <div className="flex items-center gap-2.5 mb-2">
-                  <ShieldCheck className="w-5 h-5 text-[#28A9D6] shrink-0" />
+                  <ShieldCheck className="w-5 h-5 text-[#38BDF8] shrink-0" />
                   <h3 className="font-bold text-base">{item.title}</h3>
                 </div>
-                <p className="text-sm text-slate-200 leading-relaxed">{item.desc}</p>
+                <p className="text-sm text-slate-300 leading-relaxed">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -549,8 +600,8 @@ export default function HomePage() {
                   loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#123B73]/90 via-[#123B73]/30 to-transparent flex items-end p-4">
-                  <span className="text-sm font-bold text-white group-hover:text-[#DDF4FC] transition">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#071324]/90 via-[#071324]/30 to-transparent flex items-end p-4">
+                  <span className="text-sm font-bold text-white group-hover:text-[#38BDF8] transition">
                     {ind.name}
                   </span>
                 </div>
@@ -561,7 +612,7 @@ export default function HomePage() {
       </section>
 
       {/* SECTION 9: FEATURED PROJECTS */}
-      <section className="py-16 lg:py-20 bg-[#F5F9FC]">
+      <section className="py-16 lg:py-20 bg-[#F8FAFC]">
         <div className="cs-container">
           <SectionHeading
             eyebrow="Technical Showcases"
@@ -580,15 +631,15 @@ export default function HomePage() {
                   className="w-full h-52 object-cover"
                 />
                 <div className="p-5 flex-1 flex flex-col">
-                  <div className="flex items-center justify-between gap-2 text-xs font-semibold text-[#087EB8] mb-2">
+                  <div className="flex items-center justify-between gap-2 text-xs font-semibold text-[#0EA5E9] mb-2">
                     <span>{proj.category}</span>
-                    <span className="text-[#64748B]">{proj.industry}</span>
+                    <span className="text-[#475569]">{proj.industry}</span>
                   </div>
-                  <h3 className="font-bold text-lg text-[#152C48]">{proj.name}</h3>
-                  <p className="mt-2 text-sm text-[#64748B] leading-relaxed flex-1">{proj.shortDesc}</p>
+                  <h3 className="font-bold text-lg text-[#0F172A]">{proj.name}</h3>
+                  <p className="mt-2 text-sm text-[#475569] leading-relaxed flex-1">{proj.shortDesc}</p>
                   <Link
                     to={`/projects/${proj.slug}`}
-                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#123B73] hover:text-[#087EB8]"
+                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#071324] hover:text-[#0EA5E9]"
                   >
                     <span>View Details</span>
                     <ArrowRight className="w-4 h-4" />
@@ -611,7 +662,7 @@ export default function HomePage() {
             {SUPPORTED_BRANDS.map((brand) => (
               <div
                 key={brand.name}
-                className="rounded-xl border border-slate-200 bg-[#F5F9FC] p-3 text-center flex flex-col items-center justify-center gap-2 hover:border-[#28A9D6] transition"
+                className="rounded-xl border border-slate-200 bg-[#F8FAFC] p-3 text-center flex flex-col items-center justify-center gap-2 hover:border-[#0EA5E9] transition"
               >
                 <img
                   src={brand.img}
@@ -619,7 +670,7 @@ export default function HomePage() {
                   loading="lazy"
                   className="w-16 h-12 object-cover rounded-md"
                 />
-                <span className="text-xs font-bold text-[#152C48]">{brand.name}</span>
+                <span className="text-xs font-bold text-[#0F172A]">{brand.name}</span>
               </div>
             ))}
           </div>
@@ -636,7 +687,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <Link
               to={`/blog/${featuredBlog.slug}`}
-              className="lg:col-span-6 group rounded-2xl border border-slate-200 overflow-hidden bg-[#F5F9FC] flex flex-col"
+              className="lg:col-span-6 group rounded-2xl border border-slate-200 overflow-hidden bg-[#F8FAFC] flex flex-col"
             >
               <img
                 src={featuredBlog.image}
@@ -645,20 +696,20 @@ export default function HomePage() {
                 className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
               />
               <div className="p-6 flex-1 flex flex-col">
-                <div className="flex items-center gap-3 text-xs text-[#087EB8] font-semibold mb-2">
+                <div className="flex items-center gap-3 text-xs text-[#0EA5E9] font-semibold mb-2">
                   <span>{featuredBlog.category}</span>
                   <span>&bull;</span>
-                  <span className="inline-flex items-center gap-1 text-[#64748B]">
+                  <span className="inline-flex items-center gap-1 text-[#475569]">
                     <Calendar className="w-3.5 h-3.5" /> {featuredBlog.date}
                   </span>
                 </div>
-                <h3 className="text-xl font-bold text-[#152C48] group-hover:text-[#087EB8] transition">
+                <h3 className="text-xl font-bold text-[#0F172A] group-hover:text-[#0EA5E9] transition">
                   {featuredBlog.title}
                 </h3>
-                <p className="mt-2 text-sm text-[#64748B] leading-relaxed flex-1">
+                <p className="mt-2 text-sm text-[#475569] leading-relaxed flex-1">
                   {featuredBlog.excerpt}
                 </p>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#123B73]">
+                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#071324]">
                   Read Featured Article <ArrowRight className="w-4 h-4" />
                 </span>
               </div>
@@ -669,7 +720,7 @@ export default function HomePage() {
                 <Link
                   key={post.slug}
                   to={`/blog/${post.slug}`}
-                  className="group flex flex-col sm:flex-row gap-4 rounded-xl border border-slate-200 p-4 hover:border-[#087EB8] hover:shadow-sm transition bg-white"
+                  className="group flex flex-col sm:flex-row gap-4 rounded-xl border border-slate-200 p-4 hover:border-[#0EA5E9] hover:shadow-sm transition bg-white"
                 >
                   <img
                     src={post.image}
@@ -678,16 +729,16 @@ export default function HomePage() {
                     className="w-full sm:w-36 h-28 rounded-lg object-cover shrink-0"
                   />
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2 text-xs text-[#087EB8] font-semibold">
+                    <div className="flex items-center gap-2 text-xs text-[#0EA5E9] font-semibold">
                       <span>{post.category}</span>
-                      <span className="text-[#64748B] font-normal inline-flex items-center gap-1">
+                      <span className="text-[#475569] font-normal inline-flex items-center gap-1">
                         <Clock className="w-3 h-3" /> {post.readingTime}
                       </span>
                     </div>
-                    <h3 className="mt-1 font-bold text-[#152C48] group-hover:text-[#087EB8] line-clamp-2">
+                    <h3 className="mt-1 font-bold text-[#0F172A] group-hover:text-[#0EA5E9] line-clamp-2">
                       {post.title}
                     </h3>
-                    <p className="mt-1 text-xs text-[#64748B] line-clamp-2">{post.excerpt}</p>
+                    <p className="mt-1 text-xs text-[#475569] line-clamp-2">{post.excerpt}</p>
                   </div>
                 </Link>
               ))}
@@ -697,20 +748,20 @@ export default function HomePage() {
       </section>
 
       {/* SECTION 12: FINAL CTA */}
-      <section className="py-16 bg-gradient-to-r from-[#123B73] to-[#087EB8] text-white">
+      <section className="py-16 bg-gradient-to-r from-[#071324] via-[#0B1D35] to-[#071324] text-white border-t border-white/10">
         <div className="cs-container flex flex-col lg:flex-row items-center justify-between gap-6 text-center lg:text-left">
           <div className="max-w-2xl">
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold">
               Ready for Better Cooling and Cleaner Air?
             </h2>
-            <p className="mt-2 text-slate-200">
+            <p className="mt-2 text-slate-300">
               Speak with CoolSaga for equipment supply, VRF installation, AMC, or robotic duct cleaning.
             </p>
           </div>
           <div className="flex flex-wrap justify-center gap-3 shrink-0">
             <Link
               to="/request-a-quote"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white text-[#123B73] font-bold text-sm hover:bg-[#DDF4FC] transition shadow-md"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#0EA5E9] to-[#06B6D4] text-[#071324] font-extrabold text-sm hover:brightness-110 transition shadow-lg shadow-sky-500/20"
             >
               <span>Get a Free Quote</span>
               <ArrowRight className="w-4 h-4" />
