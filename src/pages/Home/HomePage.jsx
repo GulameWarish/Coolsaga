@@ -54,7 +54,7 @@ const FEATURED_SERVICES = [
   {
     title: 'Robotic Duct Cleaning',
     desc: 'Advanced robotic inspection and deep cleaning of HVAC ducts.',
-    image: '/assets/hero/hero-robotic-duct.png',
+    image: '/assets/hero/hero-robotic-duct.webp',
     icon: Sparkles,
     to: '/services/robotic-duct-cleaning',
   },
@@ -234,7 +234,7 @@ export default function HomePage() {
             {/* Circular Robotic Duct Cleaning Inset */}
             <div className="hidden sm:block absolute -bottom-5 right-6 w-36 h-36 md:w-44 md:h-44 rounded-full overflow-hidden border-4 border-white shadow-2xl bg-white z-20">
               <img
-                src="/assets/hero/hero-robotic-duct.png"
+                src="/assets/hero/hero-robotic-duct.webp"
                 alt="Robotic HVAC duct cleaning crawler"
                 className="w-full h-full object-cover"
               />

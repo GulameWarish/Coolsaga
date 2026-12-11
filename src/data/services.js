@@ -3,7 +3,7 @@ export const SERVICES = [
     slug: 'robotic-duct-cleaning',
     title: 'Robotic Duct Cleaning',
     shortDesc: 'Automated 4WD robotic crawlers with rotary brushing and HEPA vacuum extraction for deep internal HVAC duct cleaning.',
-    heroImage: '/assets/hero/hero-robotic-duct.png',
+    heroImage: '/assets/hero/hero-robotic-duct.webp',
     imageAlt: 'Robotic HVAC duct cleaning crawler inside galvanized air duct',
     beforeAfterImage: '/assets/projects/duct-comparison.jpg',
     problems: [
