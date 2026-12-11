@@ -1,5 +1,8 @@
 import { lazy, Suspense } from 'react';
 import { Routes, Route } from 'react-router-dom';
+import { SEO_LANDING_PAGES } from '../data/seoLandingPages';
+
+const SeoLandingPage = lazy(() => import('../pages/SEO/SeoLandingPage'));
 
 const HomePage = lazy(() => import('../pages/Home/HomePage'));
 const AboutPage = lazy(() => import('../pages/About/AboutPage'));
@@ -66,6 +69,11 @@ export default function AppRoutes() {
         <Route path="/request-a-quote" element={<RequestQuotePage />} />
         <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
         <Route path="/terms-and-conditions" element={<TermsPage />} />
+
+        {/* Hidden-from-nav Google SEO Landing Pages */}
+        {SEO_LANDING_PAGES.map((page) => (
+          <Route key={page.path} path={page.path} element={<SeoLandingPage page={page} />} />
+        ))}
 
         {/* 404 */}
         <Route path="*" element={<NotFoundPage />} />
