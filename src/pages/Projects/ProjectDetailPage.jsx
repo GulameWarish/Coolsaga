@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { CheckCircle2, MapPin, ArrowRight } from 'lucide-react';
 import SEO from '../../components/common/SEO';
+import BeforeAfterSlider from '../../components/common/BeforeAfterSlider';
 import { PROJECTS } from '../../data/projects';
 import NotFoundPage from '../NotFoundPage';
 
@@ -43,20 +44,16 @@ export default function ProjectDetailPage() {
 
       <section className="py-14 bg-white">
         <div className="cs-container max-w-5xl space-y-10">
-          {/* Before & After Comparison */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="rounded-2xl overflow-hidden border border-slate-200">
-              <div className="bg-slate-800 text-white px-4 py-2 text-xs font-bold uppercase tracking-wider">
-                Before / Reference Condition
-              </div>
-              <img src={project.beforeImage} alt={`${project.name} before`} className="w-full h-64 object-cover" />
-            </div>
-            <div className="rounded-2xl overflow-hidden border border-slate-200">
-              <div className="bg-[#087EB8] text-white px-4 py-2 text-xs font-bold uppercase tracking-wider">
-                After / Completed Outcome
-              </div>
-              <img src={project.afterImage} alt={`${project.name} after`} className="w-full h-64 object-cover" />
-            </div>
+          {/* Interactive Before & After Comparison */}
+          <div className="space-y-3">
+            <h2 className="text-xl font-bold text-[#152C48]">Interactive Before &amp; After Comparison</h2>
+            <BeforeAfterSlider
+              beforeImage={project.beforeImage}
+              afterImage={project.afterImage}
+              beforeLabel="Before / Reference Condition"
+              afterLabel="After / Completed Outcome"
+              aspectClass="h-72 sm:h-[420px]"
+            />
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">

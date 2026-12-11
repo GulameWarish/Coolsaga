@@ -149,22 +149,22 @@ export default function Header() {
                   </div>
 
                   {isOpen && (
-                    <div className="absolute left-0 top-full pt-1.5 z-50">
-                      <div className="w-72 bg-white rounded-xl shadow-xl border border-slate-200/90 p-2 grid grid-cols-1 gap-0.5 max-h-[70vh] overflow-y-auto">
+                    <div className="absolute left-0 top-full pt-2 z-50">
+                      <div className="w-[460px] bg-white rounded-2xl shadow-2xl border border-slate-200/90 p-3 grid grid-cols-2 gap-1.5 max-h-[75vh] overflow-y-auto">
                         {item.children.map((child) => (
                           <NavLink
                             key={child.to}
                             to={child.to}
                             className={({ isActive }) =>
-                              `flex items-center justify-between px-3 py-2 rounded-lg text-sm transition-colors ${
+                              `flex items-center justify-between px-3 py-2.5 rounded-xl text-xs sm:text-sm transition-all ${
                                 isActive
                                   ? 'bg-[#DDF4FC] text-[#123B73] font-semibold'
                                   : 'text-[#152C48] hover:bg-[#F5F9FC] hover:text-[#087EB8]'
                               }`
                             }
                           >
-                            <span>{child.label}</span>
-                            <ArrowRight className="w-3.5 h-3.5 opacity-40" />
+                            <span className="truncate">{child.label}</span>
+                            <ArrowRight className="w-3.5 h-3.5 opacity-40 shrink-0 ml-1" />
                           </NavLink>
                         ))}
                       </div>
