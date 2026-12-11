@@ -199,8 +199,8 @@ export const HVAC_SOLUTIONS = [
     slug: 'ventilation',
     title: 'Ventilation Solutions',
     shortDesc: 'Fresh-air supply, exhaust extraction, basement ventilation, and kitchen make-up air systems for healthy indoor spaces.',
-    heroImage: '/assets/hvac/retail-jet-diffuser.jpg',
-    imageAlt: 'Commercial ventilation jet nozzle diffuser installation',
+    heroImage: '/assets/hvac/ventilation-duct-fan.webp',
+    imageAlt: 'Commercial spiral ventilation ducts and exhaust fan system',
     overview:
       'Proper ventilation removes stale indoor air, CO2 buildup, odours, and airborne contaminants while introducing filtered fresh air. CoolSaga supplies and installs balanced ventilation systems.',
     applications: [
@@ -261,8 +261,8 @@ export const HVAC_SOLUTIONS = [
     slug: 'ahu-fcu',
     title: 'AHU & FCU Solutions',
     shortDesc: 'Air Handling Units and Fan Coil Units supplied, installed, and sanitized for clean, conditioned air delivery.',
-    heroImage: '/assets/industries/hotel-ahu.webp',
-    imageAlt: 'Air Handling Unit (AHU) system installed for commercial building',
+    heroImage: '/assets/products/ahu-unit-new.webp',
+    imageAlt: 'Air Handling Unit (AHU) and ducted distribution system',
     overview:
       'AHUs and FCUs are the heart of chilled-water and central air distribution. CoolSaga supplies double-skin AHUs and concealed/exposed FCUs, backed by deep coil cleaning and chamber disinfection.',
     applications: [

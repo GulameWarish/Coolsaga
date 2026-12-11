@@ -5,7 +5,7 @@ export const SERVICES = [
     shortDesc: 'Automated 4WD robotic crawlers with rotary brushing and HEPA vacuum extraction for deep internal HVAC duct cleaning.',
     heroImage: '/assets/hero/hero-robotic-duct.webp',
     imageAlt: 'Robotic HVAC duct cleaning crawler inside galvanized air duct',
-    beforeAfterImage: '/assets/projects/duct-comparison.jpg',
+    beforeAfterImage: '/assets/projects/duct-before-after-new.webp',
     problems: [
       'Accumulated dust, lint, and construction debris in inaccessible overhead ducts',
       'Microbial buildup, mould spores, and musty odours circulating through AC vents',
@@ -69,9 +69,9 @@ export const SERVICES = [
     slug: 'cctv-duct-inspection',
     title: 'CCTV Duct Inspection',
     shortDesc: 'High-definition pan-tilt-zoom robotic camera inspection inside HVAC ducts to diagnose contamination, leaks, and blockages.',
-    heroImage: '/assets/duct-cleaning/robotic-cctv-collage.webp',
-    imageAlt: 'CCTV robotic duct inspection camera view showing internal duct condition',
-    beforeAfterImage: '/assets/projects/medical-comparison.jpg',
+    heroImage: '/assets/projects/duct-before-after-new.webp',
+    imageAlt: 'CCTV robotic duct inspection showing before and after internal duct condition',
+    beforeAfterImage: '/assets/duct-cleaning/hvac-clean-galvanized.webp',
     problems: [
       'Unknown internal duct cleanliness in sealed false-ceiling networks',
       'Suspected damper jams, torn insulation liners, or pest/moisture intrusion',

@@ -3,9 +3,12 @@ import { COMPANY } from '../../config/company';
 const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 
 export async function sendWeb3FormsNotification({ subject, formName, referenceCode, fields }) {
-  const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+  const accessKey =
+    import.meta.env.VITE_WEB3FORMS_ACCESS_KEY && !import.meta.env.VITE_WEB3FORMS_ACCESS_KEY.startsWith('YOUR_')
+      ? import.meta.env.VITE_WEB3FORMS_ACCESS_KEY
+      : '8918e3bd-a129-4262-8a81-82935f451983';
 
-  if (!accessKey || accessKey.startsWith('YOUR_')) {
+  if (!accessKey) {
     return {
       sent: false,
       error: 'Web3Forms access key is not configured in environment variables.',

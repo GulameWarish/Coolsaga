@@ -20,7 +20,7 @@ export const BLOGS = [
     date: '2026-10-15',
     readingTime: '5 min read',
     author: 'CoolSaga Engineering Team',
-    image: '/assets/duct-cleaning/robotic-cctv-collage.webp',
+    image: '/assets/hero/hero-robotic-duct.webp',
     featured: true,
     excerpt:
       'Discover how 4WD robotic crawlers with HD cameras and HEPA negative-pressure extraction reach deep inside sealed HVAC ducts without damaging false ceilings.',
@@ -38,7 +38,7 @@ export const BLOGS = [
     date: '2026-09-28',
     readingTime: '6 min read',
     author: 'CoolSaga HVAC Advisory',
-    image: '/assets/hvac/vrf-rooftop-piping.jpg',
+    image: '/assets/products/vrf-rooftop-new.webp',
     featured: false,
     excerpt:
       'Comparing energy efficiency, balcony aesthetics, piping flexibility, and lifecycle maintenance between VRF central air conditioning and individual split units.',
@@ -91,7 +91,7 @@ export const BLOGS = [
     date: '2026-08-05',
     readingTime: '4 min read',
     author: 'CoolSaga Technical Desk',
-    image: '/assets/services/chiller-condenser-tubes.webp',
+    image: '/assets/blog/industrial-cleaning-new.webp',
     featured: false,
     excerpt:
       'Learn how iron-oxide sludge and scale degrade chiller approach temperatures and how controlled chilled-water flushing restores heat transfer.',
@@ -108,7 +108,7 @@ export const BLOGS = [
     date: '2026-07-19',
     readingTime: '5 min read',
     author: 'CoolSaga Service Team',
-    image: '/assets/hvac/outdoor-testing-gauges.jpg',
+    image: '/assets/products/hvac-tools-new.webp',
     featured: false,
     excerpt:
       'Essential electrical, refrigerant, coil, and drain-line checks to keep split, cassette, ductable, and VRF systems running smoothly in 45°C+ peak heat.',
@@ -116,6 +116,23 @@ export const BLOGS = [
       'Across Ahmedabad, Sanand, Moraiya, and Gujarat, peak summer ambient temperatures place extreme thermal stress on outdoor condensers and inverter compressors.',
       'Scheduling preventive maintenance before peak heat arrives prevents mid-season breakdowns. Key checks include pressure-washing outdoor condenser fins, cleaning indoor evaporator coils, flushing condensate drain lines, tightening electrical terminals, and verifying refrigerant superheat/subcooling.',
       'An Annual Maintenance Contract (AMC) ensures your residential or commercial HVAC fleet receives disciplined quarterly care and priority breakdown response.',
+    ],
+  },
+  {
+    slug: 'smart-thermostats-and-hvac-energy-efficiency',
+    title: 'Smart Controls & Inverter Zoning: Reducing Commercial HVAC Energy Waste',
+    category: 'Energy Efficiency',
+    date: '2026-07-05',
+    readingTime: '4 min read',
+    author: 'CoolSaga HVAC Technology',
+    image: '/assets/products/hvac-accessories-new.webp',
+    featured: false,
+    excerpt:
+      'How smart zone thermostats, sensor-based scheduling, and clean coils work together to cut commercial air conditioning electricity consumption.',
+    content: [
+      'Air conditioning often represents the largest share of electricity consumption in offices, hotels, and commercial complexes. Running fixed-speed units at full capacity across unoccupied zones wastes significant energy.',
+      'Integrating zone-level thermostats, occupancy-based scheduling, and inverter VRF compressors allows cooling output to match real-time thermal load.',
+      'Pairing smart HVAC controls with routine coil and duct cleaning keeps static pressure low and heat exchange efficient all year round.',
     ],
   },
 ];

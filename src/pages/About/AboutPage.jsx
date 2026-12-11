@@ -102,8 +102,8 @@ export default function AboutPage() {
             </div>
             <div className="lg:col-span-6">
               <img
-                src="/assets/duct-cleaning/robotic-cctv-collage.webp"
-                alt="Robotic CCTV duct inspection and cleaning operations"
+                src="/assets/hero/hero-robotic-duct.webp"
+                alt="Robotic duct cleaning crawler and internal HVAC hygiene operations"
                 loading="lazy"
                 className="rounded-2xl shadow-md border border-slate-200 w-full object-cover"
               />
