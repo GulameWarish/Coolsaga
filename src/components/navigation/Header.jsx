@@ -53,7 +53,7 @@ export default function Header() {
         <BrandLogo imgClassName="h-13 md:h-14 w-auto" />
 
         {/* Desktop Navigation */}
-        <nav className="hidden xl:flex items-center gap-0.5" aria-label="Main Navigation">
+        <nav className="hidden lg:flex items-center gap-0.5" aria-label="Main Navigation">
           {NAV_ITEMS.map((item) => {
             const hasChildren = Boolean(item.children?.length);
             const isOpen = openDropdown === item.label;
@@ -158,7 +158,7 @@ export default function Header() {
         </div>
 
         {/* Mobile Controls */}
-        <div className="flex xl:hidden items-center gap-2">
+        <div className="flex lg:hidden items-center gap-2">
           <a
             href={`tel:${COMPANY.phones.primaryRaw}`}
             className="sm:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#EBF5FC] text-[#087EB8]"
@@ -180,7 +180,7 @@ export default function Header() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="xl:hidden border-t border-slate-200 bg-white max-h-[calc(100vh-5rem)] overflow-y-auto">
+        <div className="lg:hidden border-t border-slate-200 bg-white max-h-[calc(100vh-5rem)] overflow-y-auto">
           <div className="cs-container py-4 space-y-1.5">
             {NAV_ITEMS.map((item) => {
               const hasChildren = Boolean(item.children?.length);

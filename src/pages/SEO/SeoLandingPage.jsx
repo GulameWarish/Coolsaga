@@ -4,7 +4,12 @@ import SEO from '../../components/common/SEO';
 import QuoteRequestForm from '../../components/forms/QuoteRequestForm';
 import { COMPANY } from '../../config/company';
 
+import NotFoundPage from '../NotFoundPage';
+
 export default function SeoLandingPage({ page }) {
+  if (!page) {
+    return <NotFoundPage />;
+  }
   const schema = [
     {
       '@context': 'https://schema.org',

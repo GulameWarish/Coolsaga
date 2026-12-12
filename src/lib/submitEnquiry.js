@@ -63,31 +63,20 @@ export async function submitEnquiryToBackend({
   formName,
   referenceCode,
 }) {
-  if (!isSupabaseConfigured || !supabase) {
-    return {
-      ok: false,
-      dbSaved: false,
-      emailSent: false,
-      referenceCode,
-      error:
-        'Database connection is not configured yet. Please set VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY in .env.',
-    };
+  let dbSaved = false;
+  let dbErrorMsg = null;
+
+  if (isSupabaseConfigured && supabase) {
+    // Insert without .select() so strict RLS (no public SELECT) succeeds cleanly
+    const { error: dbError } = await supabase.from(table).insert([payload]);
+    if (dbError) {
+      dbErrorMsg = dbError.message;
+    } else {
+      dbSaved = true;
+    }
   }
 
-  // Insert without .select() so strict RLS (no public SELECT) succeeds cleanly
-  const { error: dbError } = await supabase.from(table).insert([payload]);
-
-  if (dbError) {
-    return {
-      ok: false,
-      dbSaved: false,
-      emailSent: false,
-      referenceCode,
-      error: `Failed to save enquiry: ${dbError.message}`,
-    };
-  }
-
-  // Independent Web3Forms email notification: never lose the enquiry if email fails
+  // Independent Web3Forms email notification to coolsaga@zohomail.in
   const emailResult = await sendWeb3FormsNotification({
     subject: emailSubject,
     formName,
@@ -95,9 +84,21 @@ export async function submitEnquiryToBackend({
     fields: payload,
   });
 
+  if (!dbSaved && !emailResult.sent) {
+    return {
+      ok: false,
+      dbSaved: false,
+      emailSent: false,
+      referenceCode,
+      error: dbErrorMsg
+        ? `Failed to submit enquiry: ${dbErrorMsg}`
+        : emailResult.error || 'Unable to submit enquiry right now. Please call or WhatsApp us.',
+    };
+  }
+
   return {
     ok: true,
-    dbSaved: true,
+    dbSaved,
     emailSent: emailResult.sent,
     emailWarning: emailResult.sent ? null : emailResult.error,
     referenceCode,
